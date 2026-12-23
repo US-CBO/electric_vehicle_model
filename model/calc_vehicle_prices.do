@@ -28,8 +28,8 @@ foreach VehType in "Car" "Truck" {
         (1 + $SalesTaxRate)                                                                        ///
       - 7500 * 0.250 * (year == 2021)                   /// Tesla (68% of EV sales), Chevy (7%) not eligible for tax credit
       - 7500 * 0.175 * (year == 2022)                   /// Toyota EVs (7.5% share) not eligible by 2022.
-      - 7500 * 0.120 * (year == 2023 & IIJA != 1)       /// Ford EVs (5% share) by 2023 (anticipated).
-      - 7500 * 0.050 * (year == 2024 & IIJA != 1)       /// ad hoc assumption of dwindling eligibility
+      - 7500 * 0.120 * (year == 2023 & RA_EVTC != 1)    /// Ford EVs (5% share) by 2023 (anticipated).
+      - 7500 * 0.050 * (year == 2024 & RA_EVTC != 1)    /// ad hoc assumption of dwindling eligibility
     ) // This 7500 math accounts for loss of eligibility of OLDER EV tax credits as mfrs hit unit limit.
 }
 
